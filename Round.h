@@ -5,23 +5,40 @@
 #ifndef TYCOON_ROUND_H
 #define TYCOON_ROUND_H
 #include <string>
-
+#include "DeckOfCards.h"
+#include "players.h"
+#include "babynpc1.h"
+#include "babynpc2.h"
+#include "babynpc3.h"
 
 class Round {
 private:
+    DeckOfCards m_deck;
+    Card m_card;
+    Players m_player;
+    BabyNPC1 m_npc1;
+    BabyNPC2 m_npc2;
+    BabyNPC3 m_npc3;
     int m_roundCount;
     int m_scoreThisRound;
     std::string m_roleThisRound;
     bool m_roundOver;
+    bool m_turnOver;
     char m_choice;
+    int m_currentTurn;
+    Players *m_currentPlayer;
+    std::vector<Players*> m_turnOrder;
 public:
     Round();
+    void startRound();
     void takeTurn();
-    int getScoreThisRound();
+    int getScoreThisRound() const;
     void resetRoundOver();
-    int getRoundCount();
+    int getRoundCount() const;
     void resetCardChain();
     void checkForRevolution();
+    void checkFor2OfHearts();
+    void tradeCards();
 };
 
 
