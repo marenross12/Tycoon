@@ -24,7 +24,9 @@ private:
     std::string m_roleThisRound;
     bool m_roundOver;
     bool m_turnOver;
-    char m_choice;
+    //char m_choice;
+    int m_cardAmount;
+    std::string m_cardNum;
     int m_currentTurn;
     Players *m_currentPlayer;
     std::vector<Players*> m_turnOrder;
