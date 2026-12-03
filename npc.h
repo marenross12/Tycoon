@@ -31,6 +31,36 @@ public:
         m_npcRole = npcRole;
     }
 
+    virtual void playCard(std::string cardNum, int numCards) { //take in card num instead
+        speak();
+        int i = 0;
+        int found = 0;
+        int playedCards [numCards];
+
+        //find index of cardNum
+        while (i < m_playerHand.size()) {
+            if (m_playerHand.at(i).getFace() == cardNum) {
+                playedCards[found]=i;
+                found++;
+            }
+            if (found == numCards) {
+                break;
+            }
+            i++;
+        }
+        if (found < numCards) {
+            std::cout << "\nYou don't have enough of that card" << std::endl;
+            return;
+        }
+        std::cout << "NPC playing card: ";
+        for (int i:playedCards) {
+            std::cout << m_playerHand.at(i) << std::endl;
+        }
+
+        for (int i = numCards-1; i >= 0; i--) {
+            m_playerHand.erase(m_playerHand.begin() + playedCards[i]);
+        }
+    }
 
 };
 #endif //PLAYER_NPC_H

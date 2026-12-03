@@ -2,11 +2,13 @@
 #ifndef PLAYER_PLAYERS_H
 #define PLAYER_PLAYERS_H
 #include <iostream>
+#include <string>
 #include <vector>
 #include "Card.h"
+#include <algorithm>
 
 class Players {
-private:
+protected:
     std::string m_playerName;
     std::string m_playerRole;
 
@@ -34,19 +36,35 @@ public:
         return m_playerHand;
     }
 
-      void playCard(int cardIndex) { //why did clang have me make this static?
-        //check that the cardIndex is valid and in range
-        if (cardIndex >= 0 && cardIndex < m_playerHand.size()) {
-            //displays card at given index
-            std::cout << m_playerHand[cardIndex] << std::endl;
-            //should remove card from hand
-            m_playerHand.erase(m_playerHand.begin() + cardIndex); //have to start at the beginning of the vector and have it count to what one you want to erase
+    virtual void playCard(std::string cardNum, int numCards) { //take in card num instead
+
+        int i = 0;
+        int found = 0;
+        int playedCards [numCards];
+
+        //find index of cardNum
+        while (i < m_playerHand.size()) {
+            if (m_playerHand.at(i).getFace() == cardNum) {
+                playedCards[found]=i;
+                found++;
+            }
+            if (found == numCards) {
+                break;
+            }
+            i++;
         }
-        else {
-            std::cout << "Invalid card index" << std::endl;
+        if (found < numCards) {
+            std::cout << "\nYou don't have enough of that card" << std::endl;
+            return;
+        }
+        std::cout << "Player playing card: ";
+        for (int i:playedCards) {
+            std::cout << m_playerHand.at(i) << std::endl;
         }
 
-
+        for (int i = numCards-1; i >= 0; i--) {
+            m_playerHand.erase(m_playerHand.begin() + playedCards[i]);
+        }
     }
     void setRole(const std::string &role) {
         m_playerRole = role;
