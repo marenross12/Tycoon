@@ -70,6 +70,7 @@ Card();
         this->m_suit=other.m_suit;
         this->m_face=other.m_face;
         this->m_Heart2=other.m_Heart2;
+        return *this;
     }
     friend std::ostream& operator<<(std::ostream &os, Card &c);
 };
