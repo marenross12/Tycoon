@@ -10,11 +10,11 @@ StartingMenu::StartingMenu() {
     m_gameDifficulty = 't';
 }
 
-void StartingMenu::displayGameTitle() const {
+void StartingMenu::displayGameTitle() const { // Displays the Game Title
     std::cout << m_gameTitle << std::endl << std::endl;
 }
 
-void StartingMenu::displayMenuOptions() {
+void StartingMenu::displayMenuOptions() { // Displays the Main Menu and Allows a Choice
     std::cout << "Pick an Option:" << std::endl;
     std::cout << "---------------" << std::endl;
     std::cout << "1. Play Game\n"
@@ -24,11 +24,11 @@ void StartingMenu::displayMenuOptions() {
 
 void StartingMenu::selectMenuOption() {
     std::cin >> m_menuChoice;
-    if (m_menuChoice == 1) {
+    if (m_menuChoice == 1) { // Option to Play the Game
         std::system("cls");
         m_tycoon.playGame();
     }
-    else if (m_menuChoice == 2) {
+    else if (m_menuChoice == 2) { // Option to Read the Rules
         std::system("cls");
         TycoonGame::displayTycoonRules();
         std::cout << "\nType 0 to Return to Main Menu: ";
@@ -38,7 +38,7 @@ void StartingMenu::selectMenuOption() {
             displayMenuOptions();
         }
     }
-    else if (m_menuChoice == 3) {
+    else if (m_menuChoice == 3) { // Option to Set the Difficulty
         std::system("cls");
         std::cout << "Choose a Difficulty:" << std::endl;
         std::cout << "--------------------" << std::endl;

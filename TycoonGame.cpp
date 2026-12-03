@@ -7,7 +7,7 @@ TycoonGame::TycoonGame() {
     m_finalScore = 0;
 }
 
-void TycoonGame::playGame() {
+void TycoonGame::playGame() { // Main Function to Start a Game with a Way to End it
     while (!m_gameOver) {
         m_gameRound.takeTurn();
         m_finalScore += m_gameRound.getScoreThisRound();

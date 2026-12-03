@@ -10,9 +10,9 @@ Round::Round() {
     m_roleThisRound = "Commoner";
     m_roundOver = false;
     m_turnOver = false;
-    //m_choice = 't';
-    m_cardAmount = 0;
-    m_cardNum = "Two";
+    m_choice = 't';
+    m_cardIndex = 0;
+    //m_cardNum = "Two";
     m_currentTurn = 0;
     m_turnOrder = {&m_player, &m_npc1, &m_npc2, &m_npc3};
     m_currentPlayer = m_turnOrder[m_currentTurn];
@@ -20,7 +20,7 @@ Round::Round() {
 
 void Round::startRound() { // Runs All the Tasks for the Start of a New Round
     m_deck.shuffleDeck();
-    m_deck.Deal(m_turnOrder);
+    m_deck.Deal(m_player, m_npc1, m_npc2, m_npc3);
     if (m_roundCount == 1) { // Check if it's the First Round to Assign the Role Commoner and Turn Order Based on the 2 Of Hearts
         m_roleThisRound = "Commoner";
         checkFor2OfHearts();
@@ -36,14 +36,29 @@ void Round::takeTurn() {
     std::cout << m_currentPlayer->getPlayerName() << "! Your Turn! You are a " << m_player.getRole() << "!" << std::endl;
     std::cout << "Cards Left in Hand: " << m_currentPlayer->getPlayerHand().size() << std::endl;
     while (!m_turnOver) {
-        std::cout << "What card value do you want to play?" << std::endl;
+        std::cout << "What card(s) do you want to play (C)? If you can't play any, you may pass (P)." << std::endl;
         std::cout << m_currentPlayer->getPlayerHand();
-        std::cin >> m_cardNum;
-        std::cout << "How many cards do you want to play?" << std::endl;
-        std::cin >> m_cardAmount;
-        m_currentPlayer->playCard();
+        std::cin >> m_choice;
+        if (m_choice == 'c'|| m_choice == 'C') {
+            std::cin >> m_cardIndex;
+            std::cout << "Do you want to select another card? Y/N" << std::endl;
+            std::cin >> m_choice;
+            while (m_choice == 'Y' || m_choice == 'y') {
+                std::cout << "What card(s) do you want to play?" << std::endl;
+                std::cin >> m_cardIndex;
+                std::cout << "Do you want to select another card? Y/N" << std::endl;
+                std::cin >> m_choice;
+            }
+            if (m_choice == 'n' || m_choice == 'N') {
+                m_currentPlayer->playCard(m_cardIndex);
+                m_turnOver = true;
+            }
+        }
+        if (m_choice == 'P' || m_choice == 'p') {
+            m_turnOver = true;
+        }
         if (m_currentPlayer->getPlayerHand().empty()) {
-            m_turnOrder.erase(m_currentPlayer);
+            //m_turnOrder.erase(m_currentPlayer);
         }
     }
 }
@@ -66,6 +81,7 @@ void Round::resetCardChain() {
 
 void Round::checkForRevolution() {
 
+    resetCardChain();
 }
 
 void Round::checkFor2OfHearts() { // Function to Check for the 2 Of Hearts to Determine Who is Going First
@@ -81,6 +97,38 @@ void Round::checkFor2OfHearts() { // Function to Check for the 2 Of Hearts to De
     }
 }
 
-void Round::tradeCards() {
+void Round::checkForTycoon() {
+    for (int i = 0; i < m_turnOrder.size(); i++) {
+        for () {
+            if () {
+                m_currentTurn = i;
+                m_currentPlayer = m_turnOrder[m_currentTurn];
+                std::cout << m_turnOver[i]->getRole();
+                return;
+            }
+        }
+    }
+}
 
+void Round::tradeCards() {
+    if (m_currentPlayer->getRole() == "Tycoon") {
+        std::cout << "You are the Tycoon! You trade your two weakest cards with the Beggar!" << std::endl;
+        std::cout << m_currentPlayer->getPlayerHand();
+
+    }
+    if (m_currentPlayer->getRole() == "Rich") {
+        std::cout << "You are the Rich! You trade your weakest card with the Poor!" << std::endl;
+        std::cout << m_currentPlayer->getPlayerHand();
+
+    }
+    if (m_currentPlayer->getRole() == "Poor") {
+        std::cout << "You are the Poor! You trade your strongest card with the Rich!" << std::endl;
+        std::cout << m_currentPlayer->getPlayerHand();
+
+    }
+    if (m_currentPlayer->getRole() == "Beggar") {
+        std::cout << "You are the Beggar! You trade your two strongest cards with the Tycoon!" << std::endl;
+        std::cout << m_currentPlayer->getPlayerHand();
+
+    }
 }
