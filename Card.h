@@ -18,6 +18,9 @@ public:
     bool get2Hearts() {
         return m_Heart2;
     }
+    std::string getFace() {
+        return m_face;
+    }
     Card(int value, std::string suit);
 Card();
     bool operator>(Card other) {
