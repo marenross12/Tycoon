@@ -52,7 +52,7 @@ void Round::startRound() { // Runs All the Tasks for the Start of a New Round
         }
         else {
             // Advance to the next player as normal if no one is out of cards
-            m_currentTurn = (m_currentTurn + 1) % m_turnOrder.size();
+            m_currentTurn = (m_currentTurn + 1) % static_cast<int>(m_turnOrder.size());
         }
     }
 }
