@@ -6,7 +6,6 @@
 #define TYCOON_CARD_H
 #include <string>
 
-
 class Card {
 protected:
     int m_strengthValue;
@@ -45,12 +44,15 @@ Card();
             return false;
         }
         if (other.m_strengthValue==1&&other.m_suit.compare("Spades")==0) {
+            return false;
+        }
+        if (this->m_strengthValue==1&&this->m_suit.compare("Spades")==0) {
             return true;
         }
         if (this->m_strengthValue==0) {
-            return false;
+            return true;
         }
-        return true;
+        return false;
     }
     bool operator==(Card other) {
         if (this->m_strengthValue==other.m_strengthValue) {
