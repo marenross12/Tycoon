@@ -65,6 +65,12 @@ Card();
         }
         return false;
     }
+    Card operator=(Card other) {
+        this->m_strengthValue=other.m_strengthValue;
+        this->m_suit=other.m_suit;
+        this->m_face=other.m_face;
+        this->m_Heart2=other.m_Heart2;
+    }
     friend std::ostream& operator<<(std::ostream &os, Card &c);
 };
 
