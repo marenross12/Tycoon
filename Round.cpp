@@ -12,10 +12,12 @@ Round::Round() {
     m_turnOver = false;
     m_choice = 't';
     m_cardIndex = 0;
-    //m_cardNum = "Two";
     m_currentTurn = 0;
     m_turnOrder = {&m_player, &m_npc1, &m_npc2, &m_npc3};
     m_currentPlayer = m_turnOrder[m_currentTurn];
+    m_passCount = 0;
+    m_lastPlayerToPlay = nullptr;
+    m_handWinnerStillInRound = false;
 }
 
 void Round::startRound() { // Runs All the Tasks for the Start of a New Round
@@ -50,6 +52,25 @@ void Round::startRound() { // Runs All the Tasks for the Start of a New Round
                 m_currentTurn = 0;
             }
         }
+        // Used to check if 3 players have passed in a row and resets the card chain to let the player who played last play again
+        else if (m_lastPlayerToPlay != nullptr && m_passCount >= static_cast<int>(m_turnOrder.size()) - 1) {
+            std::cout << m_lastPlayerToPlay->getPlayerName() << " won the hand! They start the next card chain!" << std::endl;
+            resetCardChain();
+            m_passCount = 0;
+
+            // Finds the player's index who won the hand and sets them as the current player
+            for (const auto & i : m_turnOrder) {
+                if (i == m_lastPlayerToPlay) {
+                    m_currentPlayer = i;
+                    m_handWinnerStillInRound = true;
+                    break;
+                }
+            }
+            // Advances the turn if the player who won the hand has no cards left in hand
+            if (!m_handWinnerStillInRound) {
+                m_currentTurn = (m_currentTurn + 1) % static_cast<int>(m_turnOrder.size());
+            }
+        }
         else {
             // Advance to the next player as normal if no one is out of cards
             m_currentTurn = (m_currentTurn + 1) % static_cast<int>(m_turnOrder.size());
@@ -63,10 +84,11 @@ void Round::takeTurn() {
     std::cout << m_currentPlayer->getPlayerName() << "! Your Turn! You are a " << m_player.getRole() << "!" << std::endl;
     std::cout << "Cards Left in Hand: " << m_currentPlayer->getPlayerHand().size() << std::endl;
     while (!m_turnOver) {
-        std::cout << "What card(s) do you want to play (C)? If you can't play any, you may pass (P)." << std::endl;
+        std::cout << "Do you want to play any cards (C)? If you can't play any, you may pass (P)." << std::endl;
         std::cout << m_currentPlayer->getPlayerHand();
         std::cin >> m_choice;
         if (m_choice == 'c'|| m_choice == 'C') {
+
             std::cin >> m_cardIndex;
             std::cout << "Do you want to select another card? Y/N" << std::endl;
             std::cin >> m_choice;
@@ -78,10 +100,14 @@ void Round::takeTurn() {
             }
             if (m_choice == 'n' || m_choice == 'N') {
                 m_currentPlayer->playCard(m_cardIndex);
+                m_passCount = 0; // Resets the pass counter
+                m_lastPlayerToPlay = m_currentPlayer; // Assigns the current player as the last player who played
                 m_turnOver = true;
             }
         }
         if (m_choice == 'P' || m_choice == 'p') {
+            std::cout << m_currentPlayer->getPlayerName() << " passed!" << std::endl;
+            m_passCount++; // Adds 1 to the pass counter for each pass
             m_turnOver = true;
         }
     }

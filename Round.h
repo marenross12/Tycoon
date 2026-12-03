@@ -29,6 +29,9 @@ private:
     int m_currentTurn;
     Players *m_currentPlayer;
     std::vector<Players*> m_turnOrder;
+    int m_passCount;
+    Players* m_lastPlayerToPlay;
+    bool m_handWinnerStillInRound;
 public:
     Round();
     void startRound();
