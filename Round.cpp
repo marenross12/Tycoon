@@ -11,7 +11,8 @@ Round::Round() {
     m_roundOver = false;
     m_turnOver = false;
     m_choice = 't';
-    m_cardIndex = 0;
+    m_cardNum = "";
+    m_numOfCards = 0;
     m_currentTurn = 0;
     m_turnOrder = {&m_player, &m_npc1, &m_npc2, &m_npc3};
     m_currentPlayer = m_turnOrder[m_currentTurn];
@@ -88,18 +89,22 @@ void Round::takeTurn() {
         std::cout << m_currentPlayer->getPlayerHand();
         std::cin >> m_choice;
         if (m_choice == 'c'|| m_choice == 'C') {
-
-            std::cin >> m_cardIndex;
+            std::cout << "What face value do you want to play?" << std::endl;
+            std::cin >> m_cardNum;
+            std::cout << "How many of that face value do you want to play?" << std::endl;
+            std::cin >> m_numOfCards;
             std::cout << "Do you want to select another card? Y/N" << std::endl;
             std::cin >> m_choice;
             while (m_choice == 'Y' || m_choice == 'y') {
-                std::cout << "What card(s) do you want to play?" << std::endl;
-                std::cin >> m_cardIndex;
+                std::cout << "What face value do you want to play?" << std::endl;
+                std::cin >> m_cardNum;
+                std::cout << "How many of that face value do you want to play?" << std::endl;
+                std::cin >> m_numOfCards;
                 std::cout << "Do you want to select another card? Y/N" << std::endl;
                 std::cin >> m_choice;
             }
             if (m_choice == 'n' || m_choice == 'N') {
-                m_currentPlayer->playCard(m_cardIndex);
+                m_currentPlayer->playCard(m_cardNum, m_numOfCards);
                 m_passCount = 0; // Resets the pass counter
                 m_lastPlayerToPlay = m_currentPlayer; // Assigns the current player as the last player who played
                 m_turnOver = true;
