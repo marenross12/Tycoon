@@ -26,7 +26,34 @@ void Round::startRound() { // Runs All the Tasks for the Start of a New Round
         checkFor2OfHearts();
     }
     if (m_roundCount >= 2) { // Check if it's Beyond the First Round to Trade Cards and Assign Turn Order Based on Roles
+        checkForBeggar();
         tradeCards();
+    }
+    while (!m_roundOver) {
+        resetTurnOver(); // Starts a new turn
+        m_currentPlayer = m_turnOrder[m_currentTurn]; // Assigns the current player
+        takeTurn(); // Takes turn for the current player
+
+        // Used to check if a player is out of cards and takes them out of the turn order vector
+        if (m_currentPlayer->getPlayerHand().empty()) {
+            std::cout << m_currentPlayer->getPlayerName() << " is out of cards!" << std::endl;
+            m_turnOrder.erase(m_turnOrder.begin() + m_currentTurn);
+
+            // Used to check if there's one player left with cards, and if so, ends the round
+            if (m_turnOrder.size() <= 1) {
+                m_roundOver = true;
+                break;
+            }
+
+            // A way to keep m_currentTurn in the bounds of the vector if the player that got out is the last player in the turn order
+            if (m_currentTurn >= m_turnOrder.size()) {
+                m_currentTurn = 0;
+            }
+        }
+        else {
+            // Advance to the next player as normal if no one is out of cards
+            m_currentTurn = (m_currentTurn + 1) % m_turnOrder.size();
+        }
     }
 }
 
@@ -57,14 +84,15 @@ void Round::takeTurn() {
         if (m_choice == 'P' || m_choice == 'p') {
             m_turnOver = true;
         }
-        if (m_currentPlayer->getPlayerHand().empty()) {
-            //m_turnOrder.erase(m_currentPlayer);
-        }
     }
 }
 
 int Round::getScoreThisRound() const {
     return m_scoreThisRound;
+}
+
+void Round::resetTurnOver() {
+    m_turnOver = false;
 }
 
 void Round::resetRoundOver() {
@@ -97,13 +125,13 @@ void Round::checkFor2OfHearts() { // Function to Check for the 2 Of Hearts to De
     }
 }
 
-void Round::checkForTycoon() {
+void Round::checkForBeggar() {
     for (int i = 0; i < m_turnOrder.size(); i++) {
         for () {
             if () {
                 m_currentTurn = i;
                 m_currentPlayer = m_turnOrder[m_currentTurn];
-                std::cout << m_turnOver[i]->getRole();
+                std::cout << m_turnOrder[i]->getRole();
                 return;
             }
         }

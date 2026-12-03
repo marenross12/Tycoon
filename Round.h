@@ -34,12 +34,13 @@ public:
     void startRound();
     void takeTurn();
     int getScoreThisRound() const;
+    void resetTurnOver();
     void resetRoundOver();
     int getRoundCount() const;
     void resetCardChain();
     void checkForRevolution();
     void checkFor2OfHearts();
-    void checkForTycoon();
+    void checkForBeggar();
     void tradeCards();
 };
 
