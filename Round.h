@@ -50,6 +50,8 @@ public:
     void checkFor2OfHearts();
     void checkForBeggar();
     void tradeCards();
+
+    friend std::ostream& operator<<(std::ostream &os, const Players* player);
 };
 
 

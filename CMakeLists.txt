@@ -11,4 +11,7 @@ add_executable(Tycoon
         TycoonGame.h
         StartingMenu.cpp
         StartingMenu.h
+        player.h
+        DeckOfCards.cpp
+        Card.cpp
 )

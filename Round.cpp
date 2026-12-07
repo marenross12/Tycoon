@@ -1,7 +1,7 @@
 #include <iostream>
 #include "Round.h"
 #include "DeckOfCards.h"
-#include "player.h"
+#include "players.h"
 #include "npc.h"
 
 Round::Round() {
@@ -25,6 +25,7 @@ Round::Round() {
 }
 
 void Round::startRound() { // Runs All the Tasks for the Start of a New Round
+    m_roundCount++;
     m_deck.shuffleDeck();
     m_deck.Deal(m_player, m_npc1, m_npc2, m_npc3);
     if (m_roundCount == 1) { // Check if it's the First Round to Assign the Role Commoner and Turn Order Based on the 2 Of Hearts
@@ -32,8 +33,8 @@ void Round::startRound() { // Runs All the Tasks for the Start of a New Round
         checkFor2OfHearts();
     }
     if (m_roundCount >= 2) { // Check if it's Beyond the First Round to Trade Cards and Assign Turn Order Based on Roles
-        checkForBeggar();
-        tradeCards();
+        //checkForBeggar();
+        //tradeCards();
     }
     while (!m_roundOver) {
         resetTurnOver(); // Starts a new turn
@@ -88,14 +89,24 @@ void Round::startRound() { // Runs All the Tasks for the Start of a New Round
     }
 }
 
-std::ostream operator<<(const std::ostream & lhs, const std::vector<Card> & rhs);
+std::ostream& operator<<(std::ostream &os, Players* player) {
+    std::vector<Card> hand = player->getPlayerHand();
+    for (size_t i = 0; i < hand.size(); i++) {
+        if (i % 2 == 0) {
+            os << std::endl;
+        }
+        os << hand[i] << ", ";
+    }
+    os << std::endl;
+    return os;
+}
 
 void Round::takeTurn() {
     std::cout << m_currentPlayer->getPlayerName() << "! Your Turn! You are a " << m_player.getRole() << "!" << std::endl;
     std::cout << "Cards Left in Hand: " << m_currentPlayer->getPlayerHand().size() << std::endl;
     while (!m_turnOver) {
         std::cout << "Do you want to play any cards (C)? If you can't play any, you may pass (P)." << std::endl;
-        std::cout << m_currentPlayer->getPlayerHand();
+        std::cout << m_currentPlayer;
         std::cin >> m_choice;
         if (m_choice == 'c'|| m_choice == 'C') {
             std::cout << "What face value do you want to play?" << std::endl;
@@ -191,7 +202,7 @@ void Round::checkFor2OfHearts() { // Function to Check for the 2 Of Hearts to De
     }
 }
 
-void Round::checkForBeggar() {
+/*void Round::checkForBeggar() {
     for (int i = 0; i < m_turnOrder.size(); i++) {
         for () {
             if () {
@@ -202,27 +213,27 @@ void Round::checkForBeggar() {
             }
         }
     }
-}
+}*/
 
 void Round::tradeCards() {
     if (m_currentPlayer->getRole() == "Tycoon") {
         std::cout << "You are the Tycoon! You trade your two weakest cards with the Beggar!" << std::endl;
-        std::cout << m_currentPlayer->getPlayerHand();
+        std::cout << m_currentPlayer;
 
     }
     if (m_currentPlayer->getRole() == "Rich") {
         std::cout << "You are the Rich! You trade your weakest card with the Poor!" << std::endl;
-        std::cout << m_currentPlayer->getPlayerHand();
+        std::cout << m_currentPlayer;
 
     }
     if (m_currentPlayer->getRole() == "Poor") {
         std::cout << "You are the Poor! You trade your strongest card with the Rich!" << std::endl;
-        std::cout << m_currentPlayer->getPlayerHand();
+        std::cout << m_currentPlayer;
 
     }
     if (m_currentPlayer->getRole() == "Beggar") {
         std::cout << "You are the Beggar! You trade your two strongest cards with the Tycoon!" << std::endl;
-        std::cout << m_currentPlayer->getPlayerHand();
+        std::cout << m_currentPlayer;
 
     }
 }
