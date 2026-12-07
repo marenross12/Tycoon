@@ -33,6 +33,9 @@ private:
     int m_passCount;
     Players* m_lastPlayerToPlay;
     bool m_handWinnerStillInRound;
+    bool m_isJoker;
+    bool m_playAgain;
+    bool m_3OfSpadesPlayed;
 public:
     Round();
     void startRound();
@@ -42,6 +45,7 @@ public:
     void resetRoundOver();
     int getRoundCount() const;
     void resetCardChain();
+    void checkFor3OfSpades();
     void checkForRevolution();
     void checkFor2OfHearts();
     void checkForBeggar();

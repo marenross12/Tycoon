@@ -19,6 +19,9 @@ Round::Round() {
     m_passCount = 0;
     m_lastPlayerToPlay = nullptr;
     m_handWinnerStillInRound = false;
+    m_isJoker = false;
+    m_playAgain = false;
+    m_3OfSpadesPlayed = false;
 }
 
 void Round::startRound() { // Runs All the Tasks for the Start of a New Round
@@ -39,6 +42,7 @@ void Round::startRound() { // Runs All the Tasks for the Start of a New Round
 
         // Used to check if a player is out of cards and takes them out of the turn order vector
         if (m_currentPlayer->getPlayerHand().empty()) {
+            m_playAgain = false; // Gets rid of extra turn if they have no cards left
             std::cout << m_currentPlayer->getPlayerName() << " is out of cards!" << std::endl;
             m_turnOrder.erase(m_turnOrder.begin() + m_currentTurn);
 
@@ -53,16 +57,21 @@ void Round::startRound() { // Runs All the Tasks for the Start of a New Round
                 m_currentTurn = 0;
             }
         }
+        // Resets m_playAgain so players only get one extra turn if they met a requirement
+        else if (m_playAgain) {
+            m_playAgain = false;
+        }
         // Used to check if 3 players have passed in a row and resets the card chain to let the player who played last play again
         else if (m_lastPlayerToPlay != nullptr && m_passCount >= static_cast<int>(m_turnOrder.size()) - 1) {
             std::cout << m_lastPlayerToPlay->getPlayerName() << " won the hand! They start the next card chain!" << std::endl;
             resetCardChain();
             m_passCount = 0;
+            m_handWinnerStillInRound = false;
 
             // Finds the player's index who won the hand and sets them as the current player
-            for (const auto & i : m_turnOrder) {
-                if (i == m_lastPlayerToPlay) {
-                    m_currentPlayer = i;
+            for (int i = 0; i < static_cast<int>(m_turnOrder.size()); i++) {
+                if (m_turnOrder[i] == m_lastPlayerToPlay) {
+                    m_currentTurn = i;
                     m_handWinnerStillInRound = true;
                     break;
                 }
@@ -104,6 +113,7 @@ void Round::takeTurn() {
                 std::cin >> m_choice;
             }
             if (m_choice == 'n' || m_choice == 'N') {
+                checkFor3OfSpades();
                 m_currentPlayer->playCard(m_cardNum, m_numOfCards);
                 m_passCount = 0; // Resets the pass counter
                 m_lastPlayerToPlay = m_currentPlayer; // Assigns the current player as the last player who played
@@ -135,7 +145,32 @@ int Round::getRoundCount() const {
 }
 
 void Round::resetCardChain() {
+    m_isJoker = false;
+}
 
+void Round::checkFor3OfSpades() {
+    m_3OfSpadesPlayed = false;
+
+    // Checks to see if the card chosen is a 3 of Spades
+    if (m_cardNum == "3" && m_numOfCards == 1) {
+        for (Card& card : m_currentPlayer->getPlayerHand()) {
+            if (card.getFace() == "3" && card.getSuit() == "Spades") {
+                m_3OfSpadesPlayed = true;
+                break;
+            }
+        }
+    }
+    // Checks to see if the 3 of Spades was played to beat a Joker Card
+    if (m_isJoker && m_3OfSpadesPlayed) {
+        std::cout << m_currentPlayer->getPlayerName() << " beat the Joker Card with a 3 of Spades! They play again!" << std::endl;
+        resetCardChain();
+        m_isJoker = false;
+        m_playAgain = true;
+    }
+    else {
+        // Keeps track of whether or not a newly played card is the Joker
+        m_isJoker = (m_cardNum == "Joker");
+    }
 }
 
 void Round::checkForRevolution() {
