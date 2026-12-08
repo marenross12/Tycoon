@@ -1,4 +1,3 @@
-//abstract class
 #ifndef PLAYER_NPC_H
 #define PLAYER_NPC_H
 #include "players.h"
@@ -6,6 +5,7 @@
 #include <string>
 #include <vector>
 
+//abstract class
 class NPC : public Players {
 protected:
     std::string m_npcName;
@@ -14,8 +14,8 @@ protected:
 public:
     NPC() {
         m_npcRole = "Commoner";
-
     }
+
     ~NPC() override {
         std::cout << "\nNPC object destroyed!!!! EVIL NPC DEFEATED!!!" << std::endl;
     }
@@ -31,7 +31,7 @@ public:
         m_npcRole = npcRole;
     }
 
-    virtual void playCard(std::string cardNum, int numCards) { //take in card num instead
+    void playCard(std::string cardNum, int numCards) override { //take in card num instead
         speak();
         int i = 0;
         int found = 0;
@@ -52,7 +52,7 @@ public:
             std::cout << "\nYou don't have enough of that card" << std::endl;
             return;
         }
-        std::cout << "NPC playing card: ";
+        std::cout << getNPCName() << " playing card: ";
         for (int i:playedCards) {
             std::cout << m_playerHand.at(i) << std::endl;
         }
@@ -61,6 +61,5 @@ public:
             m_playerHand.erase(m_playerHand.begin() + playedCards[i]);
         }
     }
-
 };
 #endif //PLAYER_NPC_H

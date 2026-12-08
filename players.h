@@ -5,7 +5,6 @@
 #include <string>
 #include <vector>
 #include "Card.h"
-#include <algorithm>
 
 class Players {
 protected:
@@ -35,9 +34,7 @@ public:
         std::cout << std::endl;
         return m_playerHand;
     }
-
     virtual void playCard(std::string cardNum, int numCards) { //take in card num instead
-
         int i = 0;
         int found = 0;
         int playedCards [numCards];
@@ -57,7 +54,7 @@ public:
             std::cout << "\nYou don't have enough of that card" << std::endl;
             return;
         }
-        std::cout << "Player playing card: ";
+        std::cout << getPlayerName() << " playing card: ";
         for (int i:playedCards) {
             std::cout << m_playerHand.at(i) << std::endl;
         }
@@ -74,6 +71,9 @@ public:
     }
     void fillHand(const Card &a) {
         m_playerHand.push_back(a);
+    }
+    void clearHand() {
+        m_playerHand.clear();
     }
 };
 
