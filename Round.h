@@ -37,6 +37,8 @@ private:
     bool m_playAgain;
     bool m_3OfSpadesPlayed;
     bool m_8StopPlayed;
+    bool m_revolutionPlayed;
+    int m_matchingCount;
 public:
     Round();
     void startRound();
@@ -53,7 +55,7 @@ public:
     void checkForBeggar();
     void tradeCards();
 
-    friend std::ostream& operator<<(std::ostream &os, const Players* player);
+    friend std::ostream& operator<<(std::ostream &os, Players* player);
 };
 
 

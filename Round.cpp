@@ -23,6 +23,8 @@ Round::Round() {
     m_playAgain = false;
     m_3OfSpadesPlayed = false;
     m_8StopPlayed = false;
+    m_revolutionPlayed = false;
+    m_matchingCount = 0;
 }
 
 void Round::startRound() { // Runs All the Tasks for the Start of a New Round
@@ -127,6 +129,7 @@ void Round::takeTurn() {
             if (m_choice == 'n' || m_choice == 'N') {
                 checkFor3OfSpades();
                 checkFor8Stop();
+                checkForRevolution();
                 m_currentPlayer->playCard(m_cardNum, m_numOfCards);
                 m_passCount = 0; // Resets the pass counter
                 m_lastPlayerToPlay = m_currentPlayer; // Assigns the current player as the last player who played
@@ -208,8 +211,27 @@ void Round::checkFor8Stop() {
 }
 
 void Round::checkForRevolution() {
+    m_revolutionPlayed = false;
 
-    resetCardChain();
+    // Checks to see if the number of cards is four
+    if (m_numOfCards == 4) {
+        for (Card& card : m_currentPlayer->getPlayerHand()) {
+            if (card.getFace() == m_cardNum || card.getFace() == "Joker") {
+                m_matchingCount++;
+            }
+        }
+        if (m_matchingCount >= 4) {
+            m_revolutionPlayed = true;
+        }
+    }
+
+    // Checks to see if a Revolution was played to reverse the card strength
+    if (m_revolutionPlayed) {
+        m_deck.Reversal4();
+        std::cout << m_currentPlayer->getPlayerName() << " played a Revolution! The card strength is now reversed and they go again!" << std::endl;
+        resetCardChain();
+        m_playAgain = true;
+    }
 }
 
 void Round::checkFor2OfHearts() { // Function to Check for the 2 Of Hearts to Determine Who is Going First
