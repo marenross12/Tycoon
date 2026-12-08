@@ -36,6 +36,7 @@ private:
     bool m_isJoker;
     bool m_playAgain;
     bool m_3OfSpadesPlayed;
+    bool m_8StopPlayed;
 public:
     Round();
     void startRound();
@@ -46,6 +47,7 @@ public:
     int getRoundCount() const;
     void resetCardChain();
     void checkFor3OfSpades();
+    void checkFor8Stop();
     void checkForRevolution();
     void checkFor2OfHearts();
     void checkForBeggar();

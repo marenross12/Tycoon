@@ -22,6 +22,7 @@ Round::Round() {
     m_isJoker = false;
     m_playAgain = false;
     m_3OfSpadesPlayed = false;
+    m_8StopPlayed = false;
 }
 
 void Round::startRound() { // Runs All the Tasks for the Start of a New Round
@@ -125,6 +126,7 @@ void Round::takeTurn() {
             }
             if (m_choice == 'n' || m_choice == 'N') {
                 checkFor3OfSpades();
+                checkFor8Stop();
                 m_currentPlayer->playCard(m_cardNum, m_numOfCards);
                 m_passCount = 0; // Resets the pass counter
                 m_lastPlayerToPlay = m_currentPlayer; // Assigns the current player as the last player who played
@@ -181,6 +183,27 @@ void Round::checkFor3OfSpades() {
     else {
         // Keeps track of whether or not a newly played card is the Joker
         m_isJoker = (m_cardNum == "Joker");
+    }
+}
+
+void Round::checkFor8Stop() {
+    m_8StopPlayed = false;
+
+    // Checks to see if the card is an 8 of any face
+    if (m_cardNum == "8") {
+        for (Card& card : m_currentPlayer->getPlayerHand()) {
+            if (card.getFace() == "8") {
+                m_8StopPlayed = true;
+                break;
+            }
+        }
+    }
+
+    // Checks to see if an 8 stop was played to skip everyone else
+    if (m_8StopPlayed) {
+        std::cout << m_currentPlayer->getPlayerName() << " played an 8-Stop! They skip everyone else and goes again!" << std::endl;
+        resetCardChain();
+        m_playAgain = true;
     }
 }
 
