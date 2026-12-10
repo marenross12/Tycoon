@@ -7,7 +7,8 @@
 #include <iostream>
 
 class BabyNPC3 : public NPC {
-    std::string m_babynpc3Name="Palace Boss";
+    std::string m_babynpc3Name = "Palace Boss"; //bosses
+
 public:
     BabyNPC3() {
         std::vector<std::string> namesList={"Kamoshida","Madarame","Kaneshiro","Wakaba","Okumura","Sae","Shido","Maruki"};
@@ -17,7 +18,7 @@ public:
         m_babynpc3Name = namesList[dis(gen)];
     }
     void speak() override {
-        std::vector<std::string> lines = {"You can't trust them", "I'm not paranoid", "He's lying HE IS EVIL", "You're going to lose"};
+        std::vector<std::string> lines = {"I make the rules here.", "You can't stop me!", "Shut up!", "You're going to lose. I'll make sure of it", "You can't win. It's impossible!", "No one can beat me!", "Drop dead!", "You can't escape me!"};
         std::random_device rd;
         std::mt19937 gen(rd());
         std::uniform_int_distribution<> dis(0, lines.size() - 1);

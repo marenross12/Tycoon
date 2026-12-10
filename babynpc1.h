@@ -8,9 +8,9 @@
 
 class BabyNPC1 : public NPC {
 private:
+    std::string m_babynpc1Name="Phantom Thief"; //playable characters
     std::string m_line;
-    std::string m_babynpc1Name="Phantom Thief";
-    std::vector<std::string> lines = {"I am Baby NPC 1.", "Please don't hurt me", "I must win this game", "You will never win!", "I am evil!!"};
+    std::vector<std::string> lines = {"Showtime", "Not Bad. My turn.", "Dammit Seriously?!", "Nothing too crazy, okay?", "Could be worse.", "Take your best shot!", "I'll show you!", "I'M bankrupt?!", "Are you kidding me right now?", "I'm not going to let you win!"};
 public:
     BabyNPC1() {
         std::vector<std::string> namesList={"Ryuji","Anne","Yusuke","Kasumi","Akechi","Makoto","Futaba","Haru","Morgana"};
@@ -25,14 +25,9 @@ public:
         std::mt19937 gen(rd());
         std::uniform_int_distribution<int> dis(0, lines.size() - 1);
         m_line = lines[dis(gen)];
-        std::cout << m_line << std::endl;
+        std::cout << "\n"<<m_line << std::endl;
+
     }
-    ~BabyNPC1() override {
-        std::cout << "Baby NPC 1 object destroyed!!!" << std::endl;
-    }
-    /*std::vector<Card> getNPCHand() override {
-        return m_npcHand;
-    }*/
 };
 
 #endif //PLAYER_BABYNPC1_H
