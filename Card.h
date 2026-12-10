@@ -11,15 +11,27 @@ protected:
     int m_strengthValue;
     std::string m_face;
     std::string m_suit;
+
+
 private:
+    bool m_isReversed = false;
     bool m_Heart2 = false;
 
 public:
     bool get2Hearts() {
         return m_Heart2;
     }
+    bool getIsReversed() const {
+        return m_isReversed;
+    }
     std::string getFace() {
         return m_face;
+    }
+    std::string getSuit() {
+        return m_suit;
+    }
+    int getStrengthValue() {
+        return m_strengthValue;
     }
     Card(int value, std::string suit);
 Card();

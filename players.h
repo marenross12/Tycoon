@@ -56,7 +56,7 @@ public:
             std::cout << "\nYou don't have enough of that card" << std::endl;
             return;
         }
-        std::cout << getPlayerName() << " playing card: ";
+        std::cout << m_playerName << " playing card: ";
         for (int i:playedCards) {
             std::cout << m_playerHand.at(i) << std::endl;
         }
@@ -85,7 +85,7 @@ public:
                         return 1000;
                     }
                     int s = c.getStrengthValue();
-                    return Card::m_isReversed ? -s : s;
+                    return c.getIsReversed() ? -s : s;
                 };
                 int ka = rankKey(a);
                 int kb = rankKey(b);
