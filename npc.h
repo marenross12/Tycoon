@@ -1,5 +1,5 @@
-#ifndef PLAYER_NPC_H
-#define PLAYER_NPC_H
+#ifndef PLAYERS_NPC_H
+#define PLAYERS_NPC_H
 #include "players.h"
 #include <iostream>
 #include <string>
@@ -62,4 +62,4 @@ public:
         }
     }
 };
-#endif //PLAYER_NPC_H
+#endif //PLAYERS_NPC_H

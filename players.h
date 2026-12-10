@@ -1,6 +1,7 @@
 
-#ifndef PLAYER_PLAYERS_H
-#define PLAYER_PLAYERS_H
+#ifndef PLAYERS_PLAYERS_H
+#define PLAYERS_PLAYERS_H
+#include <algorithm>
 #include <iostream>
 #include <string>
 #include <vector>
@@ -24,14 +25,15 @@ public:
     std::string getPlayerName() {
         return m_playerName;
     }
-    std::vector <Card> getPlayerHand() {
-        for (int i = 0; i < m_playerHand.size(); i++) {
+
+    std::vector<Card> &getPlayerHand() {
+        /*for (int i = 0; i < m_playerHand.size(); i++) {
             if (i % 2 == 0) {
                 std::cout<<std::endl;
             }
             std::cout << m_playerHand[i] << ", ";
         }
-        std::cout << std::endl;
+        std::cout << std::endl;*/
         return m_playerHand;
     }
     virtual void playCard(std::string cardNum, int numCards) { //take in card num instead
@@ -75,8 +77,26 @@ public:
     void clearHand() {
         m_playerHand.clear();
     }
+    void sortHand() { // sorts cards by card strength in hand
+        std::sort(m_playerHand.begin(), m_playerHand.end(),
+            [](Card &a, Card &b) {
+                auto rankKey = [](Card &c) {
+                    if (c.getFace() == "Joker") {
+                        return 1000;
+                    }
+                    int s = c.getStrengthValue();
+                    return Card::m_isReversed ? -s : s;
+                };
+                int ka = rankKey(a);
+                int kb = rankKey(b);
+                if (ka != kb) {
+                    return ka < kb;
+                }
+                return a.getSuit() < b.getSuit();
+            });
+    }
 };
 
 
 
-#endif //PLAYER_PLAYERS_H
+#endif //PLAYERS_PLAYERS_H

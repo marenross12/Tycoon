@@ -8,40 +8,54 @@
 #include "DeckOfCards.h"
 #include "players.h"
 #include "babynpc1.h"
-#include <memory>
-#include "Demo.h"
+#include "babynpc2.h"
+#include "babynpc3.h"
 
 class Round {
 private:
     DeckOfCards m_deck;
     Card m_card;
     Players m_player;
-    std::unique_ptr<NPC> m_npc1;
-    std::unique_ptr<NPC> m_npc2;
-    std::unique_ptr<NPC> m_npc3;
+    BabyNPC1 m_npc1;
+    BabyNPC2 m_npc2;
+    BabyNPC3 m_npc3;
     int m_roundCount;
     int m_scoreThisRound;
     std::string m_roleThisRound;
     bool m_roundOver;
     bool m_turnOver;
     char m_choice;
-    int m_cardIndex;
+    std::string m_cardNum;
+    int m_numOfCards;
     int m_currentTurn;
     Players *m_currentPlayer;
     std::vector<Players*> m_turnOrder;
+    int m_passCount;
+    Players* m_lastPlayerToPlay;
+    bool m_handWinnerStillInRound;
+    bool m_isJoker;
+    bool m_playAgain;
+    bool m_3OfSpadesPlayed;
+    bool m_8StopPlayed;
+    bool m_revolutionPlayed;
+    int m_matchingCount;
 public:
     Round();
     void startRound();
     void takeTurn();
     int getScoreThisRound() const;
+    void resetTurnOver();
     void resetRoundOver();
     int getRoundCount() const;
     void resetCardChain();
+    void checkFor3OfSpades();
+    void checkFor8Stop();
     void checkForRevolution();
     void checkFor2OfHearts();
-    void checkForTycoon();
+    void checkForBeggar();
     void tradeCards();
-    std::string fix(std::string s);
+
+    friend std::ostream& operator<<(std::ostream &os, Players* player);
 };
 
 

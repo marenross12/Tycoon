@@ -1,6 +1,6 @@
 
-#ifndef PLAYER_BABYNPC1_H
-#define PLAYER_BABYNPC1_H
+#ifndef PLAYERS_BABYNPC1_H
+#define PLAYERS_BABYNPC1_H
 #include "npc.h"
 #include <vector>
 #include <string>
@@ -17,7 +17,7 @@ public:
         std::random_device rd;
         std::mt19937 gen(rd());
         std::uniform_int_distribution<int> dis(0, namesList.size() - 1);
-        m_babynpc1Name = namesList[dis(gen)];
+        m_playerName = namesList[dis(gen)];
     }
     void speak() override {
         //set line to a random element from lines
@@ -30,4 +30,4 @@ public:
     }
 };
 
-#endif //PLAYER_BABYNPC1_H
+#endif //PLAYERS_BABYNPC1_H

@@ -1,6 +1,6 @@
 
-#ifndef PLAYER_BABYNPC2_H
-#define PLAYER_BABYNPC2_H
+#ifndef PLAYERS_BABYNPC2_H
+#define PLAYERS_BABYNPC2_H
 #include "npc.h"
 #include <random>
 
@@ -13,7 +13,7 @@ public:
         std::random_device rd;
         std::mt19937 gen(rd());
         std::uniform_int_distribution<int> dis(0, namesList.size() - 1);
-        m_babynpc2Name = namesList[dis(gen)];
+        m_playerName = namesList[dis(gen)];
     }
     void speak() override {
         std::vector<std::string> lines = {"Uh, what the hell?", "How rude. I'll show you.", "Having fun yet?", "I can be your ally. You have to trust me","We're both just doing our best aren't we?", "Please calm down", "Don't get so worked up.","This game is rigged!", "Bring it on, lady!!"};
@@ -27,4 +27,4 @@ public:
 
 };
 
-#endif //PLAYER_BABYNPC2_H
+#endif //PLAYERS_BABYNPC2_H

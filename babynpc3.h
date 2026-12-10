@@ -1,6 +1,6 @@
 
-#ifndef PLAYER_BABYNPC3_H
-#define PLAYER_BABYNPC3_H
+#ifndef PLAYERS_BABYNPC3_H
+#define PLAYERS_BABYNPC3_H
 #include "npc.h"
 #include <random>
 #include <vector>
@@ -15,7 +15,7 @@ public:
         std::random_device rd;
         std::mt19937 gen(rd());
         std::uniform_int_distribution<int> dis(0, namesList.size() - 1);
-        m_babynpc3Name = namesList[dis(gen)];
+        m_playerName = namesList[dis(gen)];
     }
     void speak() override {
         std::vector<std::string> lines = {"I make the rules here.", "You can't stop me!", "Shut up!", "You're going to lose. I'll make sure of it", "You can't win. It's impossible!", "No one can beat me!", "Drop dead!", "You can't escape me!"};
@@ -27,4 +27,4 @@ public:
     }
 };
 
-#endif //PLAYER_BABYNPC3_H
+#endif //PLAYERS_BABYNPC3_H
